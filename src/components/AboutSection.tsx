@@ -1,12 +1,6 @@
-import { UserRound } from "lucide-react";
 import { InteractiveGlassCard } from "@/components/InteractiveGlassCard";
 import { RevealSection } from "@/components/RevealSection";
-
-const ABOUT_META = [
-  { label: "内容方向", value: "技术博客 / 数字记录" },
-  { label: "所在城市", value: "待填写" },
-  { label: "当前状态", value: "持续更新中" },
-];
+import { PROFILE } from "@/data/site-content";
 
 export function AboutSection() {
   return (
@@ -25,19 +19,30 @@ export function AboutSection() {
           </h2>
 
           <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--fg-secondary)]">
-            <p>
-              你好，这里是我的个人博客与数字档案。我在这里长期沉淀写作笔记、产品观察与实用工具，同时也汇总每月、每年的数字生活轨迹。
-            </p>
-            <p>
-              平时我喜欢研究清晰的信息结构、细腻的材质光影与自然顺手的交互反馈，相信好的数字作品应当让使用者几乎察觉不到技术本身的存在，只留下流畅与安心的体验。
-            </p>
+            {PROFILE.bioParagraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
           </div>
 
-          <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-[var(--hairline)] pt-7 sm:grid-cols-3">
-            {ABOUT_META.map((item) => (
+          <ul
+            aria-label="技术与关注方向"
+            className="mt-7 flex flex-wrap gap-2"
+          >
+            {PROFILE.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-[var(--radius-glass-pill)] border border-[var(--hairline)] bg-[var(--glass-bg)] px-3 py-1 text-xs font-medium text-[var(--fg-secondary)]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+
+          <dl className="mt-9 grid grid-cols-1 gap-6 border-t border-[var(--hairline)] pt-7 sm:grid-cols-3">
+            {PROFILE.meta.map((item) => (
               <div key={item.label}>
                 <dt className="text-xs text-[var(--fg-muted)]">{item.label}</dt>
-                <dd className="mt-1.5 text-sm font-medium text-[var(--fg-primary)]">
+                <dd className="mt-1.5 text-sm font-medium text-[var(--fg-primary)] tabular-nums">
                   {item.value}
                 </dd>
               </div>
@@ -45,7 +50,7 @@ export function AboutSection() {
           </dl>
         </div>
 
-        {/* 右侧：预留头像位置 */}
+        {/* 右侧：二次元动漫头像玻璃卡片 */}
         <div className="relative lg:col-span-5">
           <div
             aria-hidden="true"
@@ -53,19 +58,44 @@ export function AboutSection() {
               background:
                 "radial-gradient(circle at 50% 45%, var(--orb-1) 0%, var(--orb-2) 45%, transparent 72%)",
             }}
-            className="pointer-events-none absolute -inset-6 rounded-full opacity-75 blur-[56px]"
+            className="pointer-events-none absolute -inset-6 rounded-full opacity-80 blur-[56px]"
           />
 
-          <InteractiveGlassCard className="relative mx-auto flex aspect-[4/5] w-full max-w-sm flex-col items-center justify-center rounded-[var(--radius-glass-lg)] p-6 text-center lg:ml-auto">
-            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--glass-bg)] text-[var(--fg-muted)]">
-              <UserRound className="h-10 w-10 stroke-[1.5]" aria-hidden="true" />
+          <InteractiveGlassCard className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-[var(--radius-glass-lg)] p-2.5 lg:ml-auto">
+            <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-glass-lg)-0.5rem)] bg-[var(--bg-surface)]">
+              <img
+                src={PROFILE.avatarSrc}
+                alt={PROFILE.avatarAlt}
+                width={768}
+                height={1024}
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+
+              {/* 底部柔和渐变与毛玻璃名片条 */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 via-black/15 to-transparent"
+              />
+              <div className="absolute inset-x-3 bottom-3 rounded-[var(--radius-glass-md)] border border-white/25 bg-white/18 px-4 py-3 text-white backdrop-blur-md">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold tracking-[-0.01em]">
+                      {PROFILE.name}
+                    </p>
+                    <p className="truncate font-mono text-[11px] text-white/85">
+                      {PROFILE.handle}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-white/30 bg-white/15 px-2.5 py-0.5 text-[10px] font-medium">
+                    UTC+8
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[11px] text-white/90">
+                  {PROFILE.avatarBadge}
+                </p>
+              </div>
             </div>
-            <p className="mt-6 text-sm font-medium text-[var(--fg-primary)]">
-              预留头像位置
-            </p>
-            <p className="mt-1.5 text-xs text-[var(--fg-muted)]">
-              可替换为个人照片（推荐 4:5 或 1:1）
-            </p>
           </InteractiveGlassCard>
         </div>
       </RevealSection>

@@ -23,8 +23,9 @@ const notoSansSC = Noto_Sans_SC({
 });
 
 export const metadata: Metadata = {
-  title: "个人网站",
-  description: "专注于设计、产品与工程实践的个人主页。",
+  title: "知海 · Lumi — 个人博客与数字轨迹",
+  description:
+    "记录 AI 工程实践、几千亿级 Token 路由心得、边缘架构与数字生活轨迹的 Liquid Glass 个人博客。",
 };
 
 export const viewport: Viewport = {

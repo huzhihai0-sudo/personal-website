@@ -1,7 +1,7 @@
 import { Code2, Globe, Mail, MessageCircle, Send } from "lucide-react";
 import { InteractiveGlassCard } from "@/components/InteractiveGlassCard";
 import { RevealSection } from "@/components/RevealSection";
-import { SOCIAL_SLOTS, type SocialIconKey } from "@/data/site-content";
+import { PROFILE, SOCIAL_SLOTS, type SocialIconKey } from "@/data/site-content";
 
 const SOCIAL_ICONS: Record<SocialIconKey, typeof Mail> = {
   mail: Mail,
@@ -36,18 +36,21 @@ export function ContactSection() {
             保持联系
           </h2>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--fg-secondary)]">
-            以下为预留社交链接图标位，确认账号与地址后即可逐一绑定。
+            欢迎交流 AI 模型路由、Cloudflare 边缘部署与前端设计细节，随时通过下方入口找到我。
           </p>
 
           <ul className="mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
             {SOCIAL_SLOTS.map((slot) => {
               const Icon = SOCIAL_ICONS[slot.iconKey];
+              const isExternal = slot.href.startsWith("http");
               return (
                 <li key={slot.id}>
                   <InteractiveGlassCard
                     as="a"
                     href={slot.href}
-                    aria-label={`${slot.label}（预留社交链接位）`}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    aria-label={slot.label}
                     className="inline-flex items-center gap-2.5 rounded-[var(--radius-glass-pill)] px-5 py-3 text-sm font-medium text-[var(--fg-primary)]"
                   >
                     <Icon
@@ -63,7 +66,7 @@ export function ContactSection() {
         </div>
 
         <footer className="relative mt-16 border-t border-[var(--hairline)] pt-8 text-center text-xs text-[var(--fg-muted)]">
-          © 2026 · 个人博客
+          © 2026 {PROFILE.name} · Deployed on Cloudflare Workers
         </footer>
       </RevealSection>
     </section>

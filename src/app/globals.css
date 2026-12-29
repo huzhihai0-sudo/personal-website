@@ -405,6 +405,19 @@
         both;
     }
   }
+
+  /* 原生模态文章阅读器：阻止背景滚动穿透，无需锁定 html/body overflow */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(9, 9, 11, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 @keyframes hero-reveal-up {

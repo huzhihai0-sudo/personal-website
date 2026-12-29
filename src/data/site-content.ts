@@ -1,19 +1,25 @@
+export interface ProfileInfo {
+  name: string;
+  handle: string;
+  siteBrand: string;
+  tagline: string;
+  avatarSrc: string;
+  avatarAlt: string;
+  avatarBadge: string;
+  bioParagraphs: string[];
+  tags: string[];
+  meta: Array<{ label: string; value: string }>;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
   category: string;
   title: string;
   description: string;
+  techStack: string[];
   href: string;
   accentGradient: string;
-}
-
-export interface ArticleItem {
-  id: string;
-  date: string;
-  title: string;
-  summary: string;
-  href: string;
 }
 
 export type SocialIconKey = "mail" | "code" | "globe" | "message" | "send";
@@ -25,125 +31,137 @@ export interface SocialSlot {
   href: string;
 }
 
+export const PROFILE: ProfileInfo = {
+  name: "知海 · Lumi",
+  handle: "@huzhihai0-sudo",
+  siteBrand: "Lumivale",
+  tagline: "AI 工程实践者 · 独立开发者 · 数字档案记录者",
+  avatarSrc: "/avatar-anime.webp",
+  avatarAlt: "知海 · Lumi 的二次元动漫头像，佩戴细框眼镜，柔和银蓝与冰川青磨砂玻璃光影背景",
+  avatarBadge: "DeepSeek & NVIDIA 重度玩家",
+  bioParagraphs: [
+    "你好，我是知海（Lumi）。这是一个记录 AI 工程实践、边缘架构实验与数字生活轨迹的个人博客。过去一年累计跑完三千多亿 Token，其中大部分由 DeepSeek 主力承担，NVIDIA NIM 作为高吞吐容灾与补充，OpenRouter 则用于多模型横向对比。",
+    "平时偏爱清晰的信息结构、细腻的光学玻璃质感与克制的动效反馈。相比追逐喧嚣的短期热点，我更愿意在自己掌控的域名下，把真正跑通的代码、工具与阅读观察慢慢沉淀下来。",
+  ],
+  tags: [
+    "DeepSeek / R1",
+    "NVIDIA NIM",
+    "OpenRouter",
+    "Cloudflare Workers",
+    "Next.js & TypeScript",
+    "Liquid Glass UI",
+  ],
+  meta: [
+    { label: "内容方向", value: "AI 工程 / 独立开发" },
+    { label: "所在城市", value: "香港 · UTC+8" },
+    { label: "算力轨迹", value: "3,200亿+ Tokens" },
+  ],
+};
+
 export const PROJECT_ITEMS: ProjectItem[] = [
   {
-    id: "project-1",
+    id: "token-router-pulse",
     index: "01",
-    category: "效率工具",
-    title: "作品占位 01",
-    description: "一句话描述此作品的核心功能与解决的实际问题，可替换为真实项目简介。",
-    href: "#projects",
+    category: "AI 路由",
+    title: "Token Router Pulse",
+    description:
+      "面向三千亿级 Token 消耗的多路网关调度工具，按任务类型在 DeepSeek、NVIDIA NIM 与 OpenRouter 之间自动分流与超时熔断。",
+    techStack: ["TypeScript", "DeepSeek API", "NVIDIA NIM"],
+    href: "#insights",
     accentGradient:
       "radial-gradient(ellipse 85% 65% at 12% 0%, var(--orb-1) 0%, transparent 72%)",
   },
   {
-    id: "project-2",
+    id: "lumivale-liquid-blog",
     index: "02",
-    category: "设计系统",
-    title: "作品占位 02",
-    description: "一句话描述此设计系统或规范库的适用场景与核心价值，便于快速了解。",
-    href: "#projects",
+    category: "个人主页",
+    title: "Lumivale Liquid Blog",
+    description:
+      "本站点开源源码。基于 Next.js 16 与 Cloudflare Workers Static Assets 构建，原生支持浅深色液态玻璃与零服务器边缘聚合接口。",
+    techStack: ["Next.js 16", "Cloudflare", "Tailwind 4"],
+    href: "https://github.com/huzhihai0-sudo/personal-website",
     accentGradient:
       "radial-gradient(ellipse 85% 65% at 88% 0%, var(--orb-2) 0%, transparent 72%)",
   },
   {
-    id: "project-3",
+    id: "deepseek-cache-lab",
     index: "03",
-    category: "交互实验",
-    title: "作品占位 03",
-    description: "一句话概括该交互实验所探索的动效手感、排版节奏或界面表现形式。",
-    href: "#projects",
+    category: "性能实验",
+    title: "DeepSeek Cache Lab",
+    description:
+      "用于观测长上下文前缀缓存命中率、TTFT 首字延迟与不同分块策略对推理成本影响的轻量评测脚本集。",
+    techStack: ["Python", "Prompt Caching", "Bench"],
+    href: "#articles",
     accentGradient:
       "radial-gradient(ellipse 85% 65% at 50% 0%, var(--orb-3) 0%, transparent 72%)",
   },
   {
-    id: "project-4",
+    id: "edge-live-feed",
     index: "04",
-    category: "桌面应用",
-    title: "作品占位 04",
-    description: "一句话介绍这款轻量工具的工作流特点与面向的目标使用人群。",
-    href: "#projects",
+    category: "边缘服务",
+    title: "Edge Live Feed Adapter",
+    description:
+      "聚合 GitHub 公开贡献图、Open-Meteo/wttr.in 双源天气、Hitokoto 一言、OpenRouter 模型目录与 Hacker News 热点的免 Key 适配器。",
+    techStack: ["Workers", "Promise.allSettled", "SWR"],
+    href: "#live-pulse",
     accentGradient:
       "radial-gradient(ellipse 85% 65% at 85% 0%, var(--orb-1) 0%, transparent 72%)",
   },
   {
-    id: "project-5",
+    id: "music-scrobble-hub",
     index: "05",
-    category: "可视化工具",
-    title: "作品占位 05",
-    description: "一句话说明如何将复杂信息转化为清晰、直观且易交互的视觉视图。",
-    href: "#projects",
+    category: "数字档案",
+    title: "Music Scrobble Hub",
+    description:
+      "以 Last.fm 作为统一汇总层，将 Spotify、Apple Music 与网易云音乐的日常听歌记录合并至年度活动热力图与月度榜单。",
+    techStack: ["Last.fm API", "Heatmap", "JSON"],
+    href: "#insights",
     accentGradient:
       "radial-gradient(ellipse 85% 65% at 15% 0%, var(--orb-2) 0%, transparent 72%)",
   },
   {
-    id: "project-6",
+    id: "glass-ui-kit",
     index: "06",
-    category: "开源组件",
-    title: "作品占位 06",
-    description: "一句话描述该开源模块的设计初衷、可复用特性与日常应用场景。",
-    href: "#projects",
+    category: "设计系统",
+    title: "Liquid Glass UI Kit",
+    description:
+      "沉淀自日常项目的光学磨砂卡片、自适应 light-dark() 变量、原生 dialog 阅读器与零依赖 SVG 噪点纹理配方。",
+    techStack: ["CSS Tokens", "Framer Motion", "A11y"],
+    href: "#articles",
     accentGradient:
       "radial-gradient(ellipse 85% 65% at 50% 0%, var(--orb-3) 0%, transparent 72%)",
-  },
-];
-
-export const ARTICLE_ITEMS: ArticleItem[] = [
-  {
-    id: "article-1",
-    date: "2026.12",
-    title: "文章占位标题：关于界面克制感与细节打磨的一些思考",
-    summary:
-      "预留文章摘要位置。可在此简要概括文章的核心观点、设计观察或实践总结，建议控制在两行以内以保持阅读节奏。",
-    href: "#articles",
-  },
-  {
-    id: "article-2",
-    date: "2026.11",
-    title: "文章占位标题：构建稳定易维护的个人创作工作流",
-    summary:
-      "预留文章摘要位置。记录你在产品规划、写作沉淀或日常工具组合上的经验与方法，方便访客快速判断阅读兴趣。",
-    href: "#articles",
-  },
-  {
-    id: "article-3",
-    date: "2026.10",
-    title: "文章占位标题：从灵感到落地的近期项目复盘笔记",
-    summary:
-      "预留文章摘要位置。用于分享阶段性动态、项目开发过程中的关键取舍，以及后续的迭代方向。",
-    href: "#articles",
   },
 ];
 
 export const SOCIAL_SLOTS: SocialSlot[] = [
   {
-    id: "social-mail",
-    label: "邮箱",
-    iconKey: "mail",
-    href: "#contact",
+    id: "social-code",
+    label: "GitHub",
+    iconKey: "code",
+    href: "https://github.com/huzhihai0-sudo",
   },
   {
-    id: "social-code",
-    label: "代码仓库",
-    iconKey: "code",
-    href: "#contact",
+    id: "social-mail",
+    label: "发送邮件",
+    iconKey: "mail",
+    href: "mailto:huzhihai0@gmail.com",
   },
   {
     id: "social-home",
-    label: "个人主页",
+    label: "主站域名",
     iconKey: "globe",
-    href: "#contact",
+    href: "https://blog.lumivale.cv",
   },
   {
     id: "social-message",
-    label: "社交动态",
+    label: "数字轨迹",
     iconKey: "message",
-    href: "#contact",
+    href: "#insights",
   },
   {
     id: "social-send",
-    label: "即时联系",
+    label: "阅读文章",
     iconKey: "send",
-    href: "#contact",
+    href: "#articles",
   },
 ];

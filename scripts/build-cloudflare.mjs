@@ -20,7 +20,7 @@ function run(command, args, env = process.env) {
     shell: process.platform === "win32",
   });
   if (result.status !== 0) {
-    process.exit(result.status ?? 1);
+    throw new Error(`Command failed (${result.status ?? 1}): ${command} ${args.join(" ")}`);
   }
 }
 
@@ -82,6 +82,7 @@ run("npx", [
   "--platform=neutral",
   "--conditions=workerd,worker,browser",
   "--target=es2022",
+  "--minify",
   `--outfile=${workerOut}`,
 ]);
 

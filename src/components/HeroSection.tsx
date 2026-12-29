@@ -119,19 +119,28 @@ export function HeroSection() {
           style={delayStyle(0.56)}
           className="hero-reveal-item mt-6 max-w-xl text-base leading-relaxed text-[var(--fg-secondary)] sm:mt-8 sm:text-lg"
         >
-          记录技术思考、阅读笔记与数字生活轨迹的个人博客，在克制的空间里沉淀长期写作与月度观察。
+          知海（Lumi）的个人博客：记录三千亿级 Token 的 DeepSeek / NVIDIA NIM 路由实战、边缘架构笔记与自动更新的数字生活轨迹。
         </p>
 
-        <div style={delayStyle(0.68)} className="hero-reveal-item mt-9 sm:mt-11">
+        <div
+          style={delayStyle(0.68)}
+          className="hero-reveal-item mt-9 flex flex-wrap items-center justify-center gap-3.5 sm:mt-11"
+        >
           <a
-            href="#projects"
+            href="#insights"
             className="liquid-glass-button group inline-flex items-center gap-2 rounded-[var(--radius-glass-pill)] px-7 py-3.5 text-sm font-medium text-[var(--fg-primary)] sm:text-base"
           >
-            <span>查看作品</span>
+            <span>探索数字轨迹</span>
             <ArrowDownRight
               className="h-4 w-4 text-[var(--fg-secondary)] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[var(--fg-primary)]"
               aria-hidden="true"
             />
+          </a>
+          <a
+            href="#articles"
+            className="inline-flex items-center gap-2 rounded-[var(--radius-glass-pill)] border border-[var(--hairline)] bg-[var(--glass-bg)] px-6 py-3.5 text-sm font-medium text-[var(--fg-secondary)] transition-colors duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--fg-primary)] sm:text-base"
+          >
+            <span>阅读文章</span>
           </a>
         </div>
       </div>

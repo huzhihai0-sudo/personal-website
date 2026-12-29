@@ -13,7 +13,7 @@ export interface Env {
   NEODB_ACCESS_TOKEN?: string;
 }
 
-const SUMMARY_CACHE_CONTROL = "public, s-maxage=3600, stale-while-revalidate=86400";
+const SUMMARY_CACHE_CONTROL = "public, s-maxage=1800, stale-while-revalidate=86400";
 
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {

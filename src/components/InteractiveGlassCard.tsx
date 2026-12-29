@@ -9,6 +9,8 @@ interface InteractiveGlassCardProps {
   className?: string;
   as?: "div" | "article" | "a";
   href?: string;
+  target?: string;
+  rel?: string;
   "aria-label"?: string;
 }
 
@@ -21,6 +23,8 @@ export function InteractiveGlassCard({
   className = "",
   as = "div",
   href,
+  target,
+  rel,
   "aria-label": ariaLabel,
 }: InteractiveGlassCardProps) {
   const combinedClassName = `liquid-glass-card liquid-glass-card-interactive ${className}`.trim();
@@ -42,6 +46,8 @@ export function InteractiveGlassCard({
     return (
       <motion.a
         href={href}
+        target={target}
+        rel={rel}
         whileHover={{ scale: CARD_HOVER_SCALE }}
         transition={CARD_HOVER_TRANSITION}
         className={combinedClassName}

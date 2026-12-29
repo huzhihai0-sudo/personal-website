@@ -4,13 +4,18 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Activity,
+  ArrowUpRight,
   BookOpen,
   Clock,
+  CloudSun,
   Code2,
   Cpu,
   Flame,
   Music2,
+  Newspaper,
+  Quote,
   Radio,
+  Sparkles,
 } from "lucide-react";
 import { InteractiveGlassCard } from "@/components/InteractiveGlassCard";
 import { RevealSection } from "@/components/RevealSection";
@@ -54,10 +59,25 @@ const EXTENDED_ICONS: Record<ExtendedApiStat["id"], typeof Code2> = {
 };
 
 function formatTokens(count: number): string {
-  if (count >= 100000000) return `${(count / 100000000).toFixed(2)}亿`;
-  if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
-  if (count >= 1000) return `${Math.round(count / 1000)}K`;
+  if (count >= 1_000_000_000_000) {
+    return `${(count / 1_000_000_000_000).toFixed(2)}万亿`;
+  }
+  if (count >= 1_000_000_000) {
+    const yi = count / 100_000_000;
+    return `${Math.round(yi).toLocaleString("en-US")}亿`;
+  }
+  if (count >= 100_000_000) {
+    return `${(count / 100_000_000).toFixed(1)}亿`;
+  }
+  if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1)}M`;
+  if (count >= 1_000) return `${Math.round(count / 1_000)}K`;
   return String(count);
+}
+
+function formatUpdatedTime(iso: string): string {
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return "自动更新";
+  return `${String(dt.getUTCHours() + 8 >= 24 ? dt.getUTCHours() + 8 - 24 : dt.getUTCHours() + 8).padStart(2, "0")}:${String(dt.getUTCMinutes()).padStart(2, "0")} UTC+8`;
 }
 
 export function InsightsSection() {
@@ -118,15 +138,15 @@ export function InsightsSection() {
               <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-glass-pill)] border border-[var(--hairline)] bg-[var(--glass-bg)] px-2.5 py-0.5 text-[11px] text-[var(--fg-muted)]">
                 <Radio className="h-3 w-3" aria-hidden="true" />
                 {summary.isLive
-                  ? `已接入 ${summary.connectedSources.length} 个实时源`
-                  : "示例数据 · 支持 API 接入"}
+                  ? `已自动同步 ${summary.connectedSources.length} 个实时源 · ${formatUpdatedTime(summary.updatedAt)}`
+                  : "准备接入实时公开 API"}
               </span>
             </div>
             <h2 className="mt-4 text-3xl leading-[1.2] font-semibold tracking-[-0.03em] text-[var(--fg-primary)] sm:text-4xl">
-              年度热力图与月度汇总
+              年度热力图与算力档案
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)]">
-              以 GitHub 贡献图（Contribution Graph）的形式，集中记录 AI 中转站 Token 用量、音乐平台听歌记录与写作编程节奏。
+              集中记录以 DeepSeek 为主力、NVIDIA NIM 与 OpenRouter 协同的三千亿级 Token 消耗、音乐轨迹与公开代码提交。
             </p>
           </div>
 
@@ -367,7 +387,7 @@ export function InsightsSection() {
                           initial={{ scaleY: 0 }}
                           animate={{ scaleY: ratio }}
                           transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-                          title={`${point.label}：${point.value}M Tokens`}
+                          title={`${point.label}：${point.value} ${tokenReport.trendUnit ?? "亿"} Tokens`}
                           className="h-24 w-full origin-bottom rounded-t-[6px]"
                           style={{
                             background:
@@ -558,9 +578,178 @@ export function InsightsSection() {
           })}
         </div>
 
+        {/* 4. 实时脉搏：免 Key 免费公开 API 自动更新 */}
+        <div id="live-pulse" className="mt-10 scroll-mt-24">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-medium text-[var(--fg-primary)]">
+              <Sparkles className="h-4 w-4 text-[var(--fg-secondary)]" aria-hidden="true" />
+              <span>实时脉搏 · 免费公开 API 自动更新</span>
+            </div>
+            <span className="font-mono text-[11px] text-[var(--fg-muted)]">
+              Edge SWR · 每 30 分钟自动刷新
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* 实时天气 */}
+            <InteractiveGlassCard
+              as="article"
+              className="flex flex-col justify-between rounded-[var(--radius-glass-md)] p-6"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs text-[var(--fg-muted)]">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[var(--fg-secondary)]">
+                  <CloudSun className="h-4 w-4" aria-hidden="true" />
+                  实时天气 · {summary.liveFeed.weather.city}
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      summary.liveFeed.weather.live
+                        ? "bg-emerald-500"
+                        : "bg-[var(--fg-muted)]/50"
+                    }`}
+                  />
+                  {summary.liveFeed.weather.source}
+                </span>
+              </div>
+              <div className="mt-4 flex items-baseline gap-2">
+                <p className="text-3xl font-semibold tracking-[-0.03em] text-[var(--fg-primary)] tabular-nums">
+                  {summary.liveFeed.weather.temperatureC}°C
+                </p>
+                <span className="text-sm text-[var(--fg-secondary)]">
+                  {summary.liveFeed.weather.condition}
+                </span>
+              </div>
+              <p className="mt-2 text-xs text-[var(--fg-muted)] tabular-nums">
+                相对湿度 {summary.liveFeed.weather.humidity}% · 双源自动容灾（Open-Meteo / wttr.in）
+              </p>
+            </InteractiveGlassCard>
+
+            {/* 每日一言 */}
+            <InteractiveGlassCard
+              as="article"
+              className="flex flex-col justify-between rounded-[var(--radius-glass-md)] p-6"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs text-[var(--fg-muted)]">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[var(--fg-secondary)]">
+                  <Quote className="h-4 w-4" aria-hidden="true" />
+                  每日一言
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      summary.liveFeed.quote.live
+                        ? "bg-emerald-500"
+                        : "bg-[var(--fg-muted)]/50"
+                    }`}
+                  />
+                  {summary.liveFeed.quote.source}
+                </span>
+              </div>
+              <blockquote className="mt-4 text-sm leading-relaxed text-[var(--fg-primary)]">
+                “{summary.liveFeed.quote.text}”
+              </blockquote>
+              <p className="mt-3 text-right text-xs text-[var(--fg-muted)]">
+                — {summary.liveFeed.quote.author ? `${summary.liveFeed.quote.author} ` : ""}
+                《{summary.liveFeed.quote.from}》
+              </p>
+            </InteractiveGlassCard>
+
+            {/* OpenRouter 公开模型生态 */}
+            <InteractiveGlassCard
+              as="article"
+              className="flex flex-col justify-between rounded-[var(--radius-glass-md)] p-6 md:col-span-2 lg:col-span-1"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs text-[var(--fg-muted)]">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[var(--fg-secondary)]">
+                  <Cpu className="h-4 w-4" aria-hidden="true" />
+                  AI 模型生态雷达
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      summary.liveFeed.aiEcosystem.live
+                        ? "bg-emerald-500"
+                        : "bg-[var(--fg-muted)]/50"
+                    }`}
+                  />
+                  OpenRouter
+                </span>
+              </div>
+              <div className="mt-4 flex items-baseline gap-2">
+                <p className="text-3xl font-semibold tracking-[-0.03em] text-[var(--fg-primary)] tabular-nums">
+                  {summary.liveFeed.aiEcosystem.totalModels}
+                </p>
+                <span className="text-xs text-[var(--fg-muted)]">个在线模型</span>
+              </div>
+              <p className="mt-2 text-xs text-[var(--fg-secondary)] tabular-nums">
+                DeepSeek {summary.liveFeed.aiEcosystem.deepseekModels} · NVIDIA{" "}
+                {summary.liveFeed.aiEcosystem.nvidiaModels} · 免费{" "}
+                {summary.liveFeed.aiEcosystem.freeModels}
+              </p>
+              <p className="mt-1 truncate text-[11px] text-[var(--fg-muted)]">
+                最新上架：{summary.liveFeed.aiEcosystem.latestModel}
+              </p>
+            </InteractiveGlassCard>
+          </div>
+
+          {/* Hacker News 技术热点 */}
+          <div className="liquid-glass mt-6 overflow-hidden rounded-[var(--radius-glass-md)]">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--hairline)] px-5 py-3.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[var(--fg-secondary)]">
+                <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
+                Hacker News 实时热点
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--fg-muted)]">
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    summary.liveFeed.techNewsLive
+                      ? "bg-emerald-500"
+                      : "bg-[var(--fg-muted)]/50"
+                  }`}
+                />
+                Top 4
+              </span>
+            </div>
+            <ul className="divide-y divide-[var(--hairline)]">
+              {summary.liveFeed.techNews.map((item, idx) => (
+                <li key={item.id}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 px-5 py-3.5 text-xs transition-colors duration-200 hover:bg-[var(--surface-hover)] sm:text-sm"
+                  >
+                    <div className="flex min-w-0 items-baseline gap-3">
+                      <span className="shrink-0 font-mono text-xs text-[var(--fg-muted)] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span className="truncate font-medium text-[var(--fg-primary)]">
+                        {item.title}
+                      </span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-3 font-mono text-[11px] text-[var(--fg-muted)] tabular-nums">
+                      <span className="hidden sm:inline">{item.domain}</span>
+                      <span>{item.score} pts</span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg-primary)]"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
         {/* 后续可继续拓展的数据源提示 */}
         <p className="mt-6 text-center text-xs text-[var(--fg-muted)]">
-          架构已预留扩展接口：后续可按同样适配器方式继续接入 Strava 运动、Steam 游戏时长、Readwise / Raindrop 阅读摘录。
+          已默认启用 5 个零配置免费公开 API 自动更新；配置私有 Secrets 后可同步个人中转站、Last.fm、WakaTime 与 NeoDB 实时账单。
         </p>
         </RevealSection>
       </div>

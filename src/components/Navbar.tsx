@@ -74,13 +74,16 @@ export function Navbar() {
         <a
           href="#hero"
           onClick={() => setMobileOpen(false)}
-          className="inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.02em] text-[var(--fg-primary)]"
+          className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--fg-primary)]"
         >
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[var(--fg-primary)] opacity-85"
+          <img
+            src="/avatar-anime.webp"
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6 rounded-full border border-[var(--hairline)] object-cover object-top"
           />
-          <span>个人博客</span>
+          <span>Lumivale</span>
         </a>
 
         {/* 桌面端锚点导航 */}

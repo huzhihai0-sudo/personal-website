@@ -18,7 +18,7 @@ export interface HeatmapDay {
 export interface RelayProviderStat {
   id: string;
   name: string;
-  type: "new-api" | "one-api" | "openrouter" | "official";
+  type: "new-api" | "one-api" | "openrouter" | "official" | "nvidia";
   tokens: number;
   costUsd: number;
   connected: boolean;
@@ -32,7 +32,7 @@ export interface ModelUsageStat {
 
 export interface TrendPoint {
   label: string;
-  value: number; // tokens（百万级或千级，由 unit 说明）
+  value: number; // 由 trendUnit 指定单位（默认「亿」）
 }
 
 export interface TokenUsageReport {
@@ -42,6 +42,7 @@ export interface TokenUsageReport {
   completionTokens: number;
   estimatedCostUsd: number;
   requestCount: number;
+  trendUnit?: string;
   trend: TrendPoint[];
   providers: RelayProviderStat[];
   topModels: ModelUsageStat[];
@@ -82,6 +83,49 @@ export interface ExtendedApiStat {
   connected: boolean;
 }
 
+export interface LiveWeatherInfo {
+  city: string;
+  temperatureC: number;
+  humidity: number;
+  condition: string;
+  source: string;
+  live: boolean;
+}
+
+export interface LiveQuoteInfo {
+  text: string;
+  from: string;
+  author?: string;
+  source: string;
+  live: boolean;
+}
+
+export interface LiveAiEcosystemInfo {
+  totalModels: number;
+  deepseekModels: number;
+  nvidiaModels: number;
+  freeModels: number;
+  latestModel: string;
+  source: string;
+  live: boolean;
+}
+
+export interface LiveTechNewsItem {
+  id: number;
+  title: string;
+  url: string;
+  score: number;
+  domain: string;
+}
+
+export interface LiveFeedData {
+  weather: LiveWeatherInfo;
+  quote: LiveQuoteInfo;
+  aiEcosystem: LiveAiEcosystemInfo;
+  techNews: LiveTechNewsItem[];
+  techNewsLive: boolean;
+}
+
 export interface SummaryPayload {
   isLive: boolean;
   connectedSources: string[];
@@ -95,4 +139,5 @@ export interface SummaryPayload {
   tokens: Record<ReportPeriod, TokenUsageReport>;
   music: Record<ReportPeriod, MusicListeningReport>;
   extended: Record<ReportPeriod, ExtendedApiStat[]>;
+  liveFeed: LiveFeedData;
 }

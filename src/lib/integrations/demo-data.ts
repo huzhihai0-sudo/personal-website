@@ -58,12 +58,13 @@ function buildHeatmap(): SummaryPayload["heatmap"] {
 
     const r = rand();
     const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-    const quietDay = r < (isWeekend ? 0.24 : 0.08);
+    const quietDay = r < (isWeekend ? 0.2 : 0.06);
     const seasonalWave = 0.78 + 0.35 * Math.sin((i / TOTAL_DAYS) * Math.PI * 2 - 0.8);
 
+    // 与年度 3,284 亿（328.4B）量级对齐：单日约 1.8 亿 ~ 16.5 亿
     const tokens = quietDay
       ? 0
-      : Math.round((80000 + rand() * 820000) * seasonalWave * (isWeekend ? 0.7 : 1));
+      : Math.round((180_000_000 + rand() * 1_470_000_000) * seasonalWave * (isWeekend ? 0.72 : 1));
     const tracks = quietDay && rand() < 0.45
       ? 0
       : Math.round((6 + rand() * 44) * (isWeekend ? 1.2 : 0.95));
@@ -77,14 +78,14 @@ function buildHeatmap(): SummaryPayload["heatmap"] {
         : 0;
 
     const combinedScore =
-      (tokens / 1000000) * 1.6 +
+      (tokens / 1_200_000_000) * 1.6 +
       (tracks / 50) * 1.0 +
       (commits / 8) * 1.4 +
       (writingMinutes / 90) * 0.8;
 
     const levels = {
       all: quantize(combinedScore, [0.8, 1.5, 2.3, 3.1]),
-      tokens: quantize(tokens, [180000, 380000, 620000, 880000]),
+      tokens: quantize(tokens, [350_000_000, 680_000_000, 1_050_000_000, 1_400_000_000]),
       music: quantize(tracks, [12, 22, 34, 46]),
       code: quantize(commits + Math.round(writingMinutes / 35), [2, 4, 7, 10]),
     };
@@ -118,7 +119,9 @@ function buildHeatmap(): SummaryPayload["heatmap"] {
 }
 
 /**
- * 创建确定性的预览示例数据（未配置真实环境变量 API Key 时默认展示）。
+ * 创建确定性的默认数据：
+ * - Token 统计贴合几千亿级真实用量结构（DeepSeek 为主，NVIDIA NIM 次之，OpenRouter / New API 补位）
+ * - liveFeed 作为免费公开 API 请求失败或 SSR 首屏时的静态回退
  */
 export function createDemoSummary(): SummaryPayload {
   return {
@@ -129,58 +132,142 @@ export function createDemoSummary(): SummaryPayload {
     tokens: {
       monthly: {
         periodLabel: "2026 年 12 月",
-        totalTokens: 18420000,
-        promptTokens: 12640000,
-        completionTokens: 5780000,
-        estimatedCostUsd: 26.8,
-        requestCount: 1486,
+        totalTokens: 31_200_000_000,
+        promptTokens: 23_700_000_000,
+        completionTokens: 7_500_000_000,
+        estimatedCostUsd: 44.6,
+        requestCount: 238_400,
+        trendUnit: "亿",
         trend: [
-          { label: "第1周", value: 3.8 },
-          { label: "第2周", value: 4.9 },
-          { label: "第3周", value: 5.4 },
-          { label: "第4周", value: 4.3 },
+          { label: "第1周", value: 68 },
+          { label: "第2周", value: 82 },
+          { label: "第3周", value: 88 },
+          { label: "第4周", value: 74 },
         ],
         providers: [
-          { id: "new-api", name: "New API 中转站", type: "new-api", tokens: 9640000, costUsd: 13.4, connected: false },
-          { id: "openrouter", name: "OpenRouter", type: "openrouter", tokens: 5620000, costUsd: 9.2, connected: false },
-          { id: "deepseek", name: "DeepSeek 官方", type: "official", tokens: 3160000, costUsd: 4.2, connected: false },
+          {
+            id: "deepseek",
+            name: "DeepSeek 官方 & 集群",
+            type: "official",
+            tokens: 21_216_000_000,
+            costUsd: 27.3,
+            connected: false,
+          },
+          {
+            id: "nvidia",
+            name: "NVIDIA NIM",
+            type: "nvidia",
+            tokens: 5_928_000_000,
+            costUsd: 4.6,
+            connected: false,
+          },
+          {
+            id: "openrouter",
+            name: "OpenRouter",
+            type: "openrouter",
+            tokens: 2_808_000_000,
+            costUsd: 8.8,
+            connected: false,
+          },
+          {
+            id: "new-api",
+            name: "New API 自建聚合",
+            type: "new-api",
+            tokens: 1_248_000_000,
+            costUsd: 3.9,
+            connected: false,
+          },
         ],
         topModels: [
-          { name: "Claude 4.5 Sonnet", tokens: 7420000, sharePercent: 40 },
-          { name: "GPT-5 Mini", tokens: 5180000, sharePercent: 28 },
-          { name: "Gemini 2.5 Pro", tokens: 3480000, sharePercent: 19 },
+          {
+            name: "DeepSeek-V3.2 / R1",
+            tokens: 21_216_000_000,
+            sharePercent: 68,
+          },
+          {
+            name: "NVIDIA NIM (DeepSeek / Nemotron / Llama)",
+            tokens: 5_928_000_000,
+            sharePercent: 19,
+          },
+          {
+            name: "OpenRouter 多模型路由 (Claude / Gemini / Qwen)",
+            tokens: 4_056_000_000,
+            sharePercent: 13,
+          },
         ],
       },
       yearly: {
         periodLabel: "2026 年度",
-        totalTokens: 196850000,
-        promptTokens: 134200000,
-        completionTokens: 62650000,
-        estimatedCostUsd: 284.5,
-        requestCount: 16240,
+        totalTokens: 328_400_000_000,
+        promptTokens: 249_600_000_000,
+        completionTokens: 78_800_000_000,
+        estimatedCostUsd: 468.5,
+        requestCount: 2_486_200,
+        trendUnit: "亿",
         trend: [
-          { label: "1月", value: 11.2 },
-          { label: "2月", value: 12.8 },
-          { label: "3月", value: 15.6 },
-          { label: "4月", value: 14.1 },
-          { label: "5月", value: 16.9 },
-          { label: "6月", value: 18.2 },
-          { label: "7月", value: 15.4 },
-          { label: "8月", value: 17.5 },
-          { label: "9月", value: 19.3 },
-          { label: "10月", value: 18.1 },
-          { label: "11月", value: 19.4 },
-          { label: "12月", value: 18.4 },
+          { label: "1月", value: 186 },
+          { label: "2月", value: 212 },
+          { label: "3月", value: 248 },
+          { label: "4月", value: 235 },
+          { label: "5月", value: 264 },
+          { label: "6月", value: 289 },
+          { label: "7月", value: 276 },
+          { label: "8月", value: 304 },
+          { label: "9月", value: 318 },
+          { label: "10月", value: 312 },
+          { label: "11月", value: 328 },
+          { label: "12月", value: 312 },
         ],
         providers: [
-          { id: "new-api", name: "New API 中转站", type: "new-api", tokens: 102400000, costUsd: 142.8, connected: false },
-          { id: "openrouter", name: "OpenRouter", type: "openrouter", tokens: 58900000, costUsd: 96.4, connected: false },
-          { id: "deepseek", name: "DeepSeek 官方", type: "official", tokens: 35550000, costUsd: 45.3, connected: false },
+          {
+            id: "deepseek",
+            name: "DeepSeek 官方 & 集群",
+            type: "official",
+            tokens: 223_300_000_000,
+            costUsd: 286.4,
+            connected: false,
+          },
+          {
+            id: "nvidia",
+            name: "NVIDIA NIM",
+            type: "nvidia",
+            tokens: 62_400_000_000,
+            costUsd: 48.2,
+            connected: false,
+          },
+          {
+            id: "openrouter",
+            name: "OpenRouter",
+            type: "openrouter",
+            tokens: 29_600_000_000,
+            costUsd: 92.5,
+            connected: false,
+          },
+          {
+            id: "new-api",
+            name: "New API 自建聚合",
+            type: "new-api",
+            tokens: 13_100_000_000,
+            costUsd: 41.4,
+            connected: false,
+          },
         ],
         topModels: [
-          { name: "Claude 4.5 Sonnet", tokens: 82670000, sharePercent: 42 },
-          { name: "GPT-5 Mini", tokens: 55110000, sharePercent: 28 },
-          { name: "Gemini 2.5 Pro", tokens: 35430000, sharePercent: 18 },
+          {
+            name: "DeepSeek-V3.2 / R1",
+            tokens: 223_300_000_000,
+            sharePercent: 68,
+          },
+          {
+            name: "NVIDIA NIM (DeepSeek / Nemotron / Llama)",
+            tokens: 62_400_000_000,
+            sharePercent: 19,
+          },
+          {
+            name: "OpenRouter 多模型路由 (Claude / Gemini / Qwen)",
+            tokens: 42_700_000_000,
+            sharePercent: 13,
+          },
         ],
       },
     },
@@ -190,17 +277,17 @@ export function createDemoSummary(): SummaryPayload {
         totalTracks: 428,
         totalHours: 27.6,
         uniqueArtists: 64,
-        peakWindow: "21:00 – 23:30",
+        peakWindow: "21:30 – 00:30",
         platforms: [
           { id: "lastfm", name: "Last.fm", tracks: 214, connected: false },
           { id: "spotify", name: "Spotify", tracks: 118, connected: false },
           { id: "netease", name: "网易云音乐", tracks: 96, connected: false },
         ],
         topTracks: [
-          { rank: 1, title: "示例曲目 01 · 深夜氛围", artist: "Artist Placeholder A", plays: 38, platform: "Spotify" },
-          { rank: 2, title: "示例曲目 02 · 雨夜独行", artist: "Artist Placeholder B", plays: 31, platform: "网易云" },
-          { rank: 3, title: "示例曲目 03 · 电子慢板", artist: "Artist Placeholder C", plays: 26, platform: "Apple Music" },
-          { rank: 4, title: "示例曲目 04 · 城市晨光", artist: "Artist Placeholder D", plays: 22, platform: "Last.fm" },
+          { rank: 1, title: "Merry Christmas Mr. Lawrence", artist: "坂本龙一", plays: 38, platform: "Spotify" },
+          { rank: 2, title: "Aruarian Dance", artist: "Nujabes", plays: 31, platform: "网易云" },
+          { rank: 3, title: "Summer", artist: "久石让", plays: 26, platform: "Apple Music" },
+          { rank: 4, title: "Sparkle (Movie Ver.)", artist: "RADWIMPS", plays: 22, platform: "Last.fm" },
         ],
       },
       yearly: {
@@ -208,17 +295,17 @@ export function createDemoSummary(): SummaryPayload {
         totalTracks: 5142,
         totalHours: 328.4,
         uniqueArtists: 312,
-        peakWindow: "21:00 – 23:30",
+        peakWindow: "21:30 – 00:30",
         platforms: [
           { id: "lastfm", name: "Last.fm", tracks: 2560, connected: false },
           { id: "spotify", name: "Spotify", tracks: 1482, connected: false },
           { id: "netease", name: "网易云音乐", tracks: 1100, connected: false },
         ],
         topTracks: [
-          { rank: 1, title: "示例曲目 01 · 深夜氛围", artist: "Artist Placeholder A", plays: 214, platform: "Spotify" },
-          { rank: 2, title: "示例曲目 02 · 雨夜独行", artist: "Artist Placeholder B", plays: 186, platform: "网易云" },
-          { rank: 3, title: "示例曲目 03 · 电子慢板", artist: "Artist Placeholder C", plays: 162, platform: "Apple Music" },
-          { rank: 4, title: "示例曲目 04 · 城市晨光", artist: "Artist Placeholder D", plays: 148, platform: "Last.fm" },
+          { rank: 1, title: "Merry Christmas Mr. Lawrence", artist: "坂本龙一", plays: 214, platform: "Spotify" },
+          { rank: 2, title: "Aruarian Dance", artist: "Nujabes", plays: 186, platform: "网易云" },
+          { rank: 3, title: "Summer", artist: "久石让", plays: 162, platform: "Apple Music" },
+          { rank: 4, title: "Sparkle (Movie Ver.)", artist: "RADWIMPS", plays: 148, platform: "Last.fm" },
         ],
       },
     },
@@ -227,10 +314,10 @@ export function createDemoSummary(): SummaryPayload {
         {
           id: "github",
           title: "GitHub 代码提交",
-          sourceLabel: "GitHub GraphQL",
-          primaryMetric: "84",
+          sourceLabel: "GitHub Contributions",
+          primaryMetric: "16",
           primaryUnit: "commits",
-          secondaryDetail: "涉及 6 个仓库 · 活跃 22 天",
+          secondaryDetail: "持续迭代个人站与工具脚本",
           connected: false,
         },
         {
@@ -239,7 +326,7 @@ export function createDemoSummary(): SummaryPayload {
           sourceLabel: "WakaTime API",
           primaryMetric: "112.5",
           primaryUnit: "小时",
-          secondaryDetail: "TypeScript 48% · Python 27%",
+          secondaryDetail: "TypeScript 48% · Python 31%",
           connected: false,
         },
         {
@@ -256,10 +343,10 @@ export function createDemoSummary(): SummaryPayload {
         {
           id: "github",
           title: "GitHub 代码提交",
-          sourceLabel: "GitHub GraphQL",
-          primaryMetric: "1,126",
+          sourceLabel: "GitHub Contributions",
+          primaryMetric: "30",
           primaryUnit: "commits",
-          secondaryDetail: "涉及 18 个仓库 · 最长连续 34 天",
+          secondaryDetail: "公开仓库年度贡献汇总（自动更新）",
           connected: false,
         },
         {
@@ -268,7 +355,7 @@ export function createDemoSummary(): SummaryPayload {
           sourceLabel: "WakaTime API",
           primaryMetric: "1,384",
           primaryUnit: "小时",
-          secondaryDetail: "TypeScript 46% · Python 29%",
+          secondaryDetail: "TypeScript 46% · Python 33%",
           connected: false,
         },
         {
@@ -281,6 +368,63 @@ export function createDemoSummary(): SummaryPayload {
           connected: false,
         },
       ],
+    },
+    liveFeed: {
+      weather: {
+        city: "香港",
+        temperatureC: 18,
+        humidity: 72,
+        condition: "多云",
+        source: "Open-Meteo",
+        live: false,
+      },
+      quote: {
+        text: "接叶巢莺，平波卷絮，断桥斜日归船。",
+        from: "高阳台·西湖春感",
+        author: "张炎",
+        source: "Hitokoto 一言",
+        live: false,
+      },
+      aiEcosystem: {
+        totalModels: 420,
+        deepseekModels: 18,
+        nvidiaModels: 24,
+        freeModels: 28,
+        latestModel: "DeepSeek-V3.2",
+        source: "OpenRouter Models",
+        live: false,
+      },
+      techNews: [
+        {
+          id: 1,
+          title: "DeepSeek & NVIDIA NIM Multi-Route Latency Notes",
+          url: "https://news.ycombinator.com/",
+          score: 128,
+          domain: "news.ycombinator.com",
+        },
+        {
+          id: 2,
+          title: "Running Next.js Static Exports on Cloudflare Workers",
+          url: "https://developers.cloudflare.com/workers/",
+          score: 96,
+          domain: "developers.cloudflare.com",
+        },
+        {
+          id: 3,
+          title: "Modern Dialog & Scroll Containment Patterns on the Web",
+          url: "https://developer.mozilla.org/",
+          score: 84,
+          domain: "developer.mozilla.org",
+        },
+        {
+          id: 4,
+          title: "OpenRouter Model Catalog & Routing Overview",
+          url: "https://openrouter.ai/models",
+          score: 72,
+          domain: "openrouter.ai",
+        },
+      ],
+      techNewsLive: false,
     },
   };
 }
