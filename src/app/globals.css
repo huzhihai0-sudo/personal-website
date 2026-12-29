@@ -1,26 +1,419 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+
+  --font-sans: var(--font-geist-sans), var(--font-noto-sans-sc), -apple-system,
+    BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --radius-glass-sm: 0.75rem;
+  --radius-glass-md: 1.25rem;
+  --radius-glass-lg: 1.75rem;
+  --radius-glass-pill: 9999px;
+
+  --shadow-glass: var(--glass-shadow);
+  --shadow-glass-hover: var(--glass-shadow-hover);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light dark;
+
+  /* 缓动曲线（Linear / Vercel 同款快进慢出曲线） */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 基础色板：浅色与深色成对定义 */
+  --bg-canvas-light: #f5f5f7;
+  --bg-canvas-dark: #09090b;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #141417;
+
+  --fg-primary-light: #111113;
+  --fg-primary-dark: #f4f4f6;
+  --fg-secondary-light: #4a4a55;
+  --fg-secondary-dark: #b4b4c0;
+  --fg-muted-light: #6e6e7a;
+  --fg-muted-dark: #868692;
+
+  --accent-light: #111113;
+  --accent-dark: #f4f4f6;
+  --accent-fg-light: #ffffff;
+  --accent-fg-dark: #09090b;
+
+  --selection-bg-light: rgba(17, 17, 19, 0.14);
+  --selection-bg-dark: rgba(244, 244, 246, 0.22);
+
+  /* 液态玻璃表面 Token */
+  --glass-bg-light: rgba(255, 255, 255, 0.62);
+  --glass-bg-dark: rgba(24, 24, 28, 0.56);
+  --glass-bg-elevated-light: rgba(255, 255, 255, 0.78);
+  --glass-bg-elevated-dark: rgba(30, 30, 36, 0.72);
+  --glass-border-light: rgba(255, 255, 255, 0.68);
+  --glass-border-dark: rgba(255, 255, 255, 0.12);
+  --glass-outer-stroke-light: rgba(17, 17, 19, 0.06);
+  --glass-outer-stroke-dark: rgba(255, 255, 255, 0.06);
+  --glass-specular-light: rgba(255, 255, 255, 0.9);
+  --glass-specular-dark: rgba(255, 255, 255, 0.18);
+  --glass-shadow-light: 0 8px 32px rgba(17, 17, 19, 0.06),
+    0 1px 2px rgba(17, 17, 19, 0.04);
+  --glass-shadow-dark: 0 12px 36px rgba(0, 0, 0, 0.42),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  --glass-shadow-hover-light: 0 18px 48px rgba(17, 17, 19, 0.1),
+    0 4px 12px rgba(17, 17, 19, 0.05);
+  --glass-shadow-hover-dark: 0 22px 54px rgba(0, 0, 0, 0.58),
+    0 4px 14px rgba(0, 0, 0, 0.4);
+
+  /* 导航栏滚动态 Token（严格对齐规格：blur(12px) + 0.7 透明度） */
+  --nav-scrolled-bg-light: rgba(255, 255, 255, 0.7);
+  --nav-scrolled-bg-dark: rgba(20, 20, 20, 0.7);
+  --nav-scrolled-border-light: rgba(17, 17, 19, 0.08);
+  --nav-scrolled-border-dark: rgba(255, 255, 255, 0.1);
+
+  /* 环境液态渐变色块 Token（克制的银蓝/冰川青/雾灰蓝/珠光白） */
+  --orb-1-light: rgba(186, 212, 248, 0.78);
+  --orb-1-dark: rgba(72, 118, 176, 0.34);
+  --orb-2-light: rgba(184, 232, 238, 0.72);
+  --orb-2-dark: rgba(52, 134, 152, 0.3);
+  --orb-3-light: rgba(214, 218, 244, 0.76);
+  --orb-3-dark: rgba(88, 98, 148, 0.28);
+  --orb-4-light: rgba(255, 255, 255, 0.88);
+  --orb-4-dark: rgba(196, 214, 238, 0.14);
+
+  /* 液态玻璃按钮与折射光环 Token */
+  --btn-glass-bg-light: rgba(255, 255, 255, 0.74);
+  --btn-glass-bg-dark: rgba(255, 255, 255, 0.09);
+  --btn-glass-bg-hover-light: rgba(255, 255, 255, 0.92);
+  --btn-glass-bg-hover-dark: rgba(255, 255, 255, 0.15);
+  --btn-glass-border-light: rgba(255, 255, 255, 0.86);
+  --btn-glass-border-dark: rgba(255, 255, 255, 0.18);
+  --lens-bg-light: rgba(255, 255, 255, 0.26);
+  --lens-bg-dark: rgba(255, 255, 255, 0.025);
+  --lens-border-light: rgba(255, 255, 255, 0.56);
+  --lens-border-dark: rgba(255, 255, 255, 0.09);
+  --grain-opacity-light: 0.024;
+  --grain-opacity-dark: 0.035;
+  --hairline-light: rgba(17, 17, 19, 0.08);
+  --hairline-dark: rgba(255, 255, 255, 0.09);
+
+  /* 活动热力图（Contribution Graph）5 级磨砂色阶（浅/深色适配） */
+  --heat-0-light: rgba(17, 17, 19, 0.055);
+  --heat-0-dark: rgba(255, 255, 255, 0.065);
+  --heat-1-light: #cdebe7;
+  --heat-1-dark: #153e42;
+  --heat-2-light: #89d2cc;
+  --heat-2-dark: #1b656b;
+  --heat-3-light: #3ca39d;
+  --heat-3-dark: #258d91;
+  --heat-4-light: #156d6b;
+  --heat-4-dark: #49c4be;
+
+  --surface-hover-light: rgba(17, 17, 19, 0.03);
+  --surface-hover-dark: rgba(255, 255, 255, 0.045);
+
+  /* 默认映射（浅色） */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --fg-primary: var(--fg-primary-light);
+  --fg-secondary: var(--fg-secondary-light);
+  --fg-muted: var(--fg-muted-light);
+  --accent: var(--accent-light);
+  --accent-fg: var(--accent-fg-light);
+  --selection-bg: var(--selection-bg-light);
+  --selection-fg: var(--fg-primary-light);
+
+  --glass-bg: var(--glass-bg-light);
+  --glass-bg-elevated: var(--glass-bg-elevated-light);
+  --glass-border: var(--glass-border-light);
+  --glass-outer-stroke: var(--glass-outer-stroke-light);
+  --glass-specular: var(--glass-specular-light);
+  --glass-shadow: var(--glass-shadow-light);
+  --glass-shadow-hover: var(--glass-shadow-hover-light);
+
+  --nav-scrolled-bg: var(--nav-scrolled-bg-light);
+  --nav-scrolled-border: var(--nav-scrolled-border-light);
+
+  --orb-1: var(--orb-1-light);
+  --orb-2: var(--orb-2-light);
+  --orb-3: var(--orb-3-light);
+  --orb-4: var(--orb-4-light);
+
+  --btn-glass-bg: var(--btn-glass-bg-light);
+  --btn-glass-bg-hover: var(--btn-glass-bg-hover-light);
+  --btn-glass-border: var(--btn-glass-border-light);
+  --lens-bg: var(--lens-bg-light);
+  --lens-border: var(--lens-border-light);
+  --grain-opacity: var(--grain-opacity-light);
+  --hairline: var(--hairline-light);
+
+  --heat-0: var(--heat-0-light);
+  --heat-1: var(--heat-1-light);
+  --heat-2: var(--heat-2-light);
+  --heat-3: var(--heat-3-light);
+  --heat-4: var(--heat-4-light);
+  --surface-hover: var(--surface-hover-light);
+
+  /* 回退：不支持 light-dark() 的旧浏览器 */
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --fg-primary: var(--fg-primary-dark);
+    --fg-secondary: var(--fg-secondary-dark);
+    --fg-muted: var(--fg-muted-dark);
+    --accent: var(--accent-dark);
+    --accent-fg: var(--accent-fg-dark);
+    --selection-bg: var(--selection-bg-dark);
+    --selection-fg: var(--fg-primary-dark);
+
+    --glass-bg: var(--glass-bg-dark);
+    --glass-bg-elevated: var(--glass-bg-elevated-dark);
+    --glass-border: var(--glass-border-dark);
+    --glass-outer-stroke: var(--glass-outer-stroke-dark);
+    --glass-specular: var(--glass-specular-dark);
+    --glass-shadow: var(--glass-shadow-dark);
+    --glass-shadow-hover: var(--glass-shadow-hover-dark);
+
+    --nav-scrolled-bg: var(--nav-scrolled-bg-dark);
+    --nav-scrolled-border: var(--nav-scrolled-border-dark);
+
+    --orb-1: var(--orb-1-dark);
+    --orb-2: var(--orb-2-dark);
+    --orb-3: var(--orb-3-dark);
+    --orb-4: var(--orb-4-dark);
+
+    --btn-glass-bg: var(--btn-glass-bg-dark);
+    --btn-glass-bg-hover: var(--btn-glass-bg-hover-dark);
+    --btn-glass-border: var(--btn-glass-border-dark);
+    --lens-bg: var(--lens-bg-dark);
+    --lens-border: var(--lens-border-dark);
+    --grain-opacity: var(--grain-opacity-dark);
+    --hairline: var(--hairline-dark);
+
+    --heat-0: var(--heat-0-dark);
+    --heat-1: var(--heat-1-dark);
+    --heat-2: var(--heat-2-dark);
+    --heat-3: var(--heat-3-dark);
+    --heat-4: var(--heat-4-dark);
+    --surface-hover: var(--surface-hover-dark);
+  }
+
+  /* 渐进增强：使用原生 light-dark() 自动跟随 color-scheme */
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --fg-primary: light-dark(var(--fg-primary-light), var(--fg-primary-dark));
+    --fg-secondary: light-dark(var(--fg-secondary-light), var(--fg-secondary-dark));
+    --fg-muted: light-dark(var(--fg-muted-light), var(--fg-muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-fg: light-dark(var(--accent-fg-light), var(--accent-fg-dark));
+    --selection-bg: light-dark(var(--selection-bg-light), var(--selection-bg-dark));
+    --selection-fg: light-dark(var(--fg-primary-light), var(--fg-primary-dark));
+
+    --glass-bg: light-dark(var(--glass-bg-light), var(--glass-bg-dark));
+    --glass-bg-elevated: light-dark(
+      var(--glass-bg-elevated-light),
+      var(--glass-bg-elevated-dark)
+    );
+    --glass-border: light-dark(var(--glass-border-light), var(--glass-border-dark));
+    --glass-outer-stroke: light-dark(
+      var(--glass-outer-stroke-light),
+      var(--glass-outer-stroke-dark)
+    );
+    --glass-specular: light-dark(
+      var(--glass-specular-light),
+      var(--glass-specular-dark)
+    );
+
+    --nav-scrolled-bg: light-dark(
+      var(--nav-scrolled-bg-light),
+      var(--nav-scrolled-bg-dark)
+    );
+    --nav-scrolled-border: light-dark(
+      var(--nav-scrolled-border-light),
+      var(--nav-scrolled-border-dark)
+    );
+
+    --orb-1: light-dark(var(--orb-1-light), var(--orb-1-dark));
+    --orb-2: light-dark(var(--orb-2-light), var(--orb-2-dark));
+    --orb-3: light-dark(var(--orb-3-light), var(--orb-3-dark));
+    --orb-4: light-dark(var(--orb-4-light), var(--orb-4-dark));
+
+    --btn-glass-bg: light-dark(var(--btn-glass-bg-light), var(--btn-glass-bg-dark));
+    --btn-glass-bg-hover: light-dark(
+      var(--btn-glass-bg-hover-light),
+      var(--btn-glass-bg-hover-dark)
+    );
+    --btn-glass-border: light-dark(
+      var(--btn-glass-border-light),
+      var(--btn-glass-border-dark)
+    );
+    --lens-bg: light-dark(var(--lens-bg-light), var(--lens-bg-dark));
+    --lens-border: light-dark(var(--lens-border-light), var(--lens-border-dark));
+    --hairline: light-dark(var(--hairline-light), var(--hairline-dark));
+
+    --heat-0: light-dark(var(--heat-0-light), var(--heat-0-dark));
+    --heat-1: light-dark(var(--heat-1-light), var(--heat-1-dark));
+    --heat-2: light-dark(var(--heat-2-light), var(--heat-2-dark));
+    --heat-3: light-dark(var(--heat-3-light), var(--heat-3-dark));
+    --heat-4: light-dark(var(--heat-4-light), var(--heat-4-dark));
+    --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg-primary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* 通用液态玻璃容器 */
+  .liquid-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 0 0 1px var(--glass-outer-stroke),
+      var(--glass-shadow);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  /* 液态玻璃卡片 */
+  .liquid-glass-card {
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 0 0 1px var(--glass-outer-stroke),
+      var(--glass-shadow);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  /* 交互卡片阴影加深过渡（scale 1.02 由 Framer Motion 控制，避免 transform 过渡冲突） */
+  .liquid-glass-card-interactive {
+    transition:
+      box-shadow 0.3s ease-out,
+      border-color 0.3s ease-out;
+  }
+
+  .liquid-glass-card-interactive:hover {
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 0 0 1px var(--glass-outer-stroke),
+      var(--glass-shadow-hover);
+  }
+
+  /* 液态玻璃胶囊按钮 */
+  .liquid-glass-button {
+    background: var(--btn-glass-bg);
+    border: 1px solid var(--btn-glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 0 0 1px var(--glass-outer-stroke),
+      var(--glass-shadow);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition:
+      background-color 0.3s ease-out,
+      box-shadow 0.3s ease-out,
+      transform 0.3s ease-out;
+  }
+
+  .liquid-glass-button:hover {
+    background: var(--btn-glass-bg-hover);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 0 0 1px var(--glass-outer-stroke),
+      var(--glass-shadow-hover);
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  .liquid-glass-button:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  /* 首屏液态玻璃折射光环 */
+  .liquid-glass-lens {
+    background: radial-gradient(
+      ellipse at 50% 0%,
+      var(--lens-bg) 0%,
+      transparent 72%
+    );
+    border: 1px solid var(--lens-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      inset 0 -1px 0 0 var(--glass-outer-stroke);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  /* 细腻光学磨砂噪点层（避免色块平面化） */
+  .glass-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: var(--grain-opacity);
+  }
+
+  /* 导航栏滚动态毛玻璃表面 */
+  .liquid-glass-nav {
+    background: var(--nav-scrolled-bg);
+    border-bottom: 1px solid var(--nav-scrolled-border);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
+
+  /* 首屏首帧可见入场动画（避免 JS 水合前或受限预览环境下文字停留在 opacity: 0） */
+  .hero-reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-reveal-item {
+      animation: hero-reveal-up 0.6s var(--ease-out-expo) var(--reveal-delay, 0s)
+        both;
+    }
+  }
+}
+
+@keyframes hero-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
