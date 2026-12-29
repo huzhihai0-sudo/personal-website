@@ -19,6 +19,8 @@
 
 # production
 /build
+/dist/
+/.cf-api-backup/
 
 # misc
 .DS_Store

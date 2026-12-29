@@ -19,10 +19,13 @@ const REQUEST_TIMEOUT_MS = 5000;
  * 尝试拉取各 AI 中转站（One API / New API、OpenRouter）的真实用量。
  * 未配置环境变量或请求失败时自动保留占位数据，避免拖垮页面。
  */
+type EnvRecord = Record<string, string | undefined>;
+
 async function fetchRelayTokenSummary(
-  base: SummaryPayload
+  base: SummaryPayload,
+  env: EnvRecord
 ): Promise<{ connected: boolean; providers?: RelayProviderStat[] }> {
-  const rawConfig = process.env.AI_RELAYS_CONFIG;
+  const rawConfig = env.AI_RELAYS_CONFIG;
   if (!rawConfig) return { connected: false };
 
   try {
@@ -91,13 +94,13 @@ async function fetchRelayTokenSummary(
 /**
  * 尝试通过 Last.fm（支持聚合 Spotify / Apple Music / 网易云 scrobble）拉取月度听歌汇总。
  */
-async function fetchMusicSummary(): Promise<{
+async function fetchMusicSummary(env: EnvRecord): Promise<{
   connected: boolean;
   topTracks?: MusicTrackItem[];
   totalTracks?: number;
 }> {
-  const apiKey = process.env.LASTFM_API_KEY;
-  const username = process.env.LASTFM_USERNAME;
+  const apiKey = env.LASTFM_API_KEY;
+  const username = env.LASTFM_USERNAME;
   if (!apiKey || !username) return { connected: false };
 
   try {
@@ -147,7 +150,7 @@ async function fetchMusicSummary(): Promise<{
 /**
  * 尝试拉取拓展 API：GitHub 年度贡献数、WakaTime 近 30 天编程时长、NeoDB 书影音。
  */
-async function fetchExtendedSummary(): Promise<{
+async function fetchExtendedSummary(env: EnvRecord): Promise<{
   github?: { totalCommits: number };
   wakatime?: { hours: number; topLanguage: string };
   media?: { count: number };
@@ -158,8 +161,8 @@ async function fetchExtendedSummary(): Promise<{
     media?: { count: number };
   } = {};
 
-  const ghToken = process.env.GITHUB_TOKEN;
-  const ghUser = process.env.GITHUB_USERNAME;
+  const ghToken = env.GITHUB_TOKEN;
+  const ghUser = env.GITHUB_USERNAME;
   if (ghToken && ghUser) {
     try {
       const res = await fetch("https://api.github.com/graphql", {
@@ -196,10 +199,10 @@ async function fetchExtendedSummary(): Promise<{
     }
   }
 
-  const wakaKey = process.env.WAKATIME_API_KEY;
+  const wakaKey = env.WAKATIME_API_KEY;
   if (wakaKey) {
     try {
-      const auth = Buffer.from(wakaKey).toString("base64");
+      const auth = btoa(wakaKey);
       const res = await fetch(
         "https://wakatime.com/api/v1/users/current/stats/last_30_days",
         {
@@ -228,7 +231,7 @@ async function fetchExtendedSummary(): Promise<{
     }
   }
 
-  const neodbToken = process.env.NEODB_ACCESS_TOKEN;
+  const neodbToken = env.NEODB_ACCESS_TOKEN;
   if (neodbToken) {
     try {
       const res = await fetch("https://neodb.social/api/me/shelf/complete?page=1", {
@@ -252,14 +255,16 @@ async function fetchExtendedSummary(): Promise<{
 /**
  * 聚合全部数据源：存在真实环境变量时合并实时结果，否则返回确定性预览数据。
  */
-export async function getAggregatedSummary(): Promise<SummaryPayload> {
+export async function getAggregatedSummary(
+  env: EnvRecord = process.env
+): Promise<SummaryPayload> {
   const payload = createDemoSummary();
   const connectedSources: string[] = [];
 
   const [relays, music, extended] = await Promise.all([
-    fetchRelayTokenSummary(payload),
-    fetchMusicSummary(),
-    fetchExtendedSummary(),
+    fetchRelayTokenSummary(payload, env),
+    fetchMusicSummary(env),
+    fetchExtendedSummary(env),
   ]);
 
   if (relays.connected && relays.providers) {
