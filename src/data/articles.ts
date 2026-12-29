@@ -43,9 +43,9 @@ export const FULL_ARTICLES: FullArticle[] = [
           "如果把所有请求都扔给同一档旗舰模型，预算很快就会失控。更健康的做法是按任务类型分流：",
         ],
         bullets: [
-          "主力层（DeepSeek-V3.2 / R1，68%）：负责代码补全、文档总结、长文本抽取与复杂推理。开启上下文缓存命中后，重复前缀的输入成本能压到极低。",
-          "加速与容灾层（NVIDIA NIM，19%）：承接 DeepSeek、Nemotron 与 Llama 系列的高并发回退。当主路线延迟抖动或返回 429 时，毫秒级切流过去兜底。",
-          "探索与长尾层（OpenRouter & New API，13%）：统一调用 Claude、Gemini、Qwen 等异构模型，做交叉审阅（Cross-check）、前端视觉审校与新模型灰度评测。",
+          "主力层（DeepSeek-V4.1-Flash / V4-Pro，68%）：负责代码补全、文档总结、长文本抽取与复杂推理。开启上下文缓存命中后，重复前缀的输入成本能压到极低。",
+          "加速与容灾层（NVIDIA NIM，19%）：承接 DeepSeek-V4.1、Nemotron 3.5 Super 与 Qwen4 系列的高并发回退。当主路线延迟抖动或返回 429 时，毫秒级切流过去兜底。",
+          "探索与长尾层（OpenRouter & New API，13%）：统一调用 Claude Opus 5.6 / Sonnet 5.6、GPT-6.3 Astra、Gemini 4 Neon 与 Qwen4-Max 等最新旗舰模型，做交叉审阅（Cross-check）、前端视觉审校与新模型灰度评测。",
         ],
       },
       {

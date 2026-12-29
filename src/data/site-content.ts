@@ -32,19 +32,19 @@ export interface SocialSlot {
 }
 
 export const PROFILE: ProfileInfo = {
-  name: "知海 · Lumi",
-  handle: "@huzhihai0-sudo",
+  name: "Lumi",
+  handle: "@lumivale",
   siteBrand: "Lumivale",
   tagline: "AI 工程实践者 · 独立开发者 · 数字档案记录者",
   avatarSrc: "/avatar-anime.webp",
-  avatarAlt: "知海 · Lumi 的二次元动漫头像，佩戴细框眼镜，柔和银蓝与冰川青磨砂玻璃光影背景",
+  avatarAlt: "Lumi 的二次元动漫头像，佩戴细框眼镜，柔和银蓝与冰川青磨砂玻璃光影背景",
   avatarBadge: "DeepSeek & NVIDIA 重度玩家",
   bioParagraphs: [
-    "你好，我是知海（Lumi）。这是一个记录 AI 工程实践、边缘架构实验与数字生活轨迹的个人博客。过去一年累计跑完三千多亿 Token，其中大部分由 DeepSeek 主力承担，NVIDIA NIM 作为高吞吐容灾与补充，OpenRouter 则用于多模型横向对比。",
+    "你好，我是 Lumi。这是一个记录 AI 工程实践、边缘架构实验与数字生活轨迹的个人博客。过去一年累计跑完三千多亿 Token，其中大部分由 DeepSeek-V4.1-Flash / V4-Pro 主力承担，NVIDIA NIM 作为高吞吐容灾与补充，OpenRouter 则用于 Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 Neon 等最新旗舰模型的横向对比。",
     "平时偏爱清晰的信息结构、细腻的光学玻璃质感与克制的动效反馈。相比追逐喧嚣的短期热点，我更愿意在自己掌控的域名下，把真正跑通的代码、工具与阅读观察慢慢沉淀下来。",
   ],
   tags: [
-    "DeepSeek / R1",
+    "DeepSeek-V4.1 / V4-Pro",
     "NVIDIA NIM",
     "OpenRouter",
     "Cloudflare Workers",
@@ -79,7 +79,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     description:
       "本站点开源源码。基于 Next.js 16 与 Cloudflare Workers Static Assets 构建，原生支持浅深色液态玻璃与零服务器边缘聚合接口。",
     techStack: ["Next.js 16", "Cloudflare", "Tailwind 4"],
-    href: "https://github.com/huzhihai0-sudo/personal-website",
+    href: "https://blog.lumivale.cv",
     accentGradient:
       "radial-gradient(ellipse 85% 65% at 88% 0%, var(--orb-2) 0%, transparent 72%)",
   },
@@ -138,13 +138,13 @@ export const SOCIAL_SLOTS: SocialSlot[] = [
     id: "social-code",
     label: "GitHub",
     iconKey: "code",
-    href: "https://github.com/huzhihai0-sudo",
+    href: "#contact",
   },
   {
     id: "social-mail",
     label: "发送邮件",
     iconKey: "mail",
-    href: "mailto:huzhihai0@gmail.com",
+    href: "#contact",
   },
   {
     id: "social-home",

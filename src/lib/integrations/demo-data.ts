@@ -180,17 +180,17 @@ export function createDemoSummary(): SummaryPayload {
         ],
         topModels: [
           {
-            name: "DeepSeek-V3.2 / R1",
+            name: "DeepSeek-V4.1-Flash / V4-Pro",
             tokens: 21_216_000_000,
             sharePercent: 68,
           },
           {
-            name: "NVIDIA NIM (DeepSeek / Nemotron / Llama)",
+            name: "NVIDIA NIM (DeepSeek-V4.1 / Nemotron 3.5 / Qwen4)",
             tokens: 5_928_000_000,
             sharePercent: 19,
           },
           {
-            name: "OpenRouter 多模型路由 (Claude / Gemini / Qwen)",
+            name: "OpenRouter 多模型路由 (Claude Opus 5.6 / GPT-6.3 Astra / Gemini 4 Neon)",
             tokens: 4_056_000_000,
             sharePercent: 13,
           },
@@ -254,17 +254,17 @@ export function createDemoSummary(): SummaryPayload {
         ],
         topModels: [
           {
-            name: "DeepSeek-V3.2 / R1",
+            name: "DeepSeek-V4.1-Flash / V4-Pro",
             tokens: 223_300_000_000,
             sharePercent: 68,
           },
           {
-            name: "NVIDIA NIM (DeepSeek / Nemotron / Llama)",
+            name: "NVIDIA NIM (DeepSeek-V4.1 / Nemotron 3.5 / Qwen4)",
             tokens: 62_400_000_000,
             sharePercent: 19,
           },
           {
-            name: "OpenRouter 多模型路由 (Claude / Gemini / Qwen)",
+            name: "OpenRouter 多模型路由 (Claude Opus 5.6 / GPT-6.3 Astra / Gemini 4 Neon)",
             tokens: 42_700_000_000,
             sharePercent: 13,
           },
@@ -390,7 +390,7 @@ export function createDemoSummary(): SummaryPayload {
         deepseekModels: 18,
         nvidiaModels: 24,
         freeModels: 28,
-        latestModel: "DeepSeek-V3.2",
+        latestModel: "DeepSeek-V4.1-Flash-1214",
         source: "OpenRouter Models",
         live: false,
       },

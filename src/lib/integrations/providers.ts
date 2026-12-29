@@ -21,7 +21,6 @@ interface RelayConfigEntry {
 type EnvRecord = Record<string, string | undefined>;
 
 const REQUEST_TIMEOUT_MS = 4500;
-const DEFAULT_GITHUB_USERNAME = "huzhihai0-sudo";
 
 const WMO_WEATHER_LABELS: Record<number, string> = {
   0: "晴朗",
@@ -275,7 +274,7 @@ async function fetchExtendedSummary(env: EnvRecord): Promise<{
   } = {};
 
   const ghToken = env.GITHUB_TOKEN;
-  const ghUser = env.GITHUB_USERNAME || DEFAULT_GITHUB_USERNAME;
+  const ghUser = env.GITHUB_USERNAME?.trim();
   if (ghToken && ghUser) {
     try {
       const res = await fetch("https://api.github.com/graphql", {
@@ -313,7 +312,7 @@ async function fetchExtendedSummary(env: EnvRecord): Promise<{
     }
   }
 
-  if (!result.github) {
+  if (!result.github && ghUser) {
     const publicGh = await fetchPublicGitHubContributions(ghUser);
     if (publicGh) {
       const nowCutoff = Date.now() - 30 * 86400000;

@@ -119,7 +119,7 @@ export function HeroSection() {
           style={delayStyle(0.56)}
           className="hero-reveal-item mt-6 max-w-xl text-base leading-relaxed text-[var(--fg-secondary)] sm:mt-8 sm:text-lg"
         >
-          知海（Lumi）的个人博客：记录三千亿级 Token 的 DeepSeek / NVIDIA NIM 路由实战、边缘架构笔记与自动更新的数字生活轨迹。
+          Lumi 的个人博客：记录三千亿级 Token 的 DeepSeek-V4.1 / NVIDIA NIM 多模型路由实战、边缘架构笔记与自动更新的数字生活轨迹。
         </p>
 
         <div
