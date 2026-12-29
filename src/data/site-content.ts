@@ -37,7 +37,7 @@ export const PROFILE: ProfileInfo = {
   siteBrand: "Lumivale",
   tagline: "AI 工程实践者 · 独立开发者 · 数字档案记录者",
   avatarSrc: "/avatar-anime.webp",
-  avatarAlt: "Lumi 的二次元动漫头像，佩戴细框眼镜，柔和银蓝与冰川青磨砂玻璃光影背景",
+  avatarAlt: "Lumi 的二次元动漫头像，银白发色搭配浅冰川蓝磨砂光影背景",
   avatarBadge: "DeepSeek & NVIDIA 重度玩家",
   bioParagraphs: [
     "你好，我是 Lumi。这是一个记录 AI 工程实践、边缘架构实验与数字生活轨迹的个人博客。过去一年累计跑完三千多亿 Token，其中大部分由 DeepSeek-V4.1-Flash / V4-Pro 主力承担，NVIDIA NIM 作为高吞吐容灾与补充，OpenRouter 则用于 Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 Neon 等最新旗舰模型的横向对比。",
@@ -142,9 +142,9 @@ export const SOCIAL_SLOTS: SocialSlot[] = [
   },
   {
     id: "social-mail",
-    label: "发送邮件",
+    label: "lumi@lumivale.cv",
     iconKey: "mail",
-    href: "#contact",
+    href: "mailto:lumi@lumivale.cv",
   },
   {
     id: "social-home",
